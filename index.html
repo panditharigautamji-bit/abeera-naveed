@@ -33,14 +33,13 @@ html.lock,html.lock body{overflow:hidden;height:100%;touch-action:none}
 #gl .bot{bottom:max(9%,env(safe-area-inset-bottom))}
 #gl .bot .gv{font-size:clamp(46px,13vw,60px);text-shadow:0 2px 14px rgba(0,0,0,.6)}
 #gl .bot small{display:block;font-size:15px;font-style:italic;opacity:.85;margin-top:4px}
-#mic{pointer-events:auto;margin-top:12px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid rgba(246,236,230,.45);background:rgba(20,0,4,.35);color:var(--ink);font:italic 15px "Cormorant Garamond",serif;cursor:pointer}
 #gl.gone .top,#gl.gone .bot{opacity:0}
 button:focus-visible,a:focus-visible,#gl:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 </style>
 <div id="gl" role="button" tabindex="0" aria-label="Tap to reveal the invitation">
  <canvas id="gc"></canvas>
  <div class="top"><p>An invitation is hiding under the glitter</p><span class="sp">A &amp; N</span></div>
- <div class="bot"><div class="gv">Blow on the glitter</div><small>or simply tap</small><button id="mic">🎤 use my microphone</button></div>
+ <div class="bot"><div class="gv">Blow on the glitter</div><small>or simply tap</small></div>
 </div>
 
 <style>
@@ -258,13 +257,8 @@ requestAnimationFrame(glDraw);
 const blow=()=>{if(blown)return;blown=true;bt=performance.now();gl.classList.add('gone');gl.style.background='transparent';
  const cols=['#ff4a55','#c8101f','#ff8a8f','#fff','#ffd0c8'];for(let i=0;i<(R?0:1400);i++){const x=Math.random()*GW,y=GH*.4+Math.random()*GH*.6;flying.push({x,y,vx:(x-GW/2)*.012+(Math.random()-.5)*3,vy:-2-Math.random()*6,s:1+Math.random()*2,a:1,c:cols[Math.random()*5|0]})}
  setTimeout(startStage,R?0:2700)};
-gl.addEventListener('click',e=>{if(e.target.id==='mic')return;blow()});
+gl.addEventListener('click',blow);
 gl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();blow()}});
-$('mic').addEventListener('click',async e=>{e.stopPropagation();const b=$('mic');
- try{const st=await navigator.mediaDevices.getUserMedia({audio:true});b.textContent='Now blow gently…';
-  const ac=new (window.AudioContext||window.webkitAudioContext)(),an=ac.createAnalyser();an.fftSize=512;ac.createMediaStreamSource(st).connect(an);const d=new Uint8Array(an.fftSize);let hot=0;
-  const lis=()=>{if(blown){st.getTracks().forEach(t=>t.stop());ac.close();return}an.getByteTimeDomainData(d);let s=0;for(const v of d){const x=(v-128)/128;s+=x*x}const rms=Math.sqrt(s/d.length);hot=rms>.12?hot+1:0;if(hot>6)blow();requestAnimationFrame(lis)};lis();
- }catch{b.textContent='Mic not available — just tap'}});
 
 /* ---------- stage ---------- */
 const stage=$('stage'),stx=stage.querySelectorAll('.stx .fx,.stx .write');
