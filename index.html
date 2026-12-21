@@ -17,7 +17,7 @@ html.lock,html.lock body{overflow:hidden;height:100%;touch-action:none}
 .it{font-style:italic}
 .sp{letter-spacing:.32em;font-size:13px}
 .fx{opacity:0;transform:translateY(24px);transition:opacity 1.4s cubic-bezier(.16,1,.3,1),transform 1.4s cubic-bezier(.16,1,.3,1)}.fx.in{opacity:1;transform:none}
-.write{clip-path:inset(-20% 100% -20% 0);transition:clip-path 2s cubic-bezier(.45,.05,.3,1)}.write.in{clip-path:inset(-20% -5% -20% 0)}
+.write{clip-path:inset(-30% 100% -30% -10%);transition:clip-path 2s cubic-bezier(.45,.05,.3,1)}.write.in{clip-path:inset(-30% -15% -30% -10%)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.fx{opacity:1;transform:none}.write{clip-path:none}}
 </style>
 </head>
@@ -27,16 +27,16 @@ html.lock,html.lock body{overflow:hidden;height:100%;touch-action:none}
 #gl{position:fixed;inset:0;z-index:80;max-width:520px;margin:0 auto;cursor:pointer;background:#c79bd0}
 #gl canvas{position:absolute;inset:0;width:100%;height:100%}
 .gfront{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;transition:opacity .9s,transform .9s;padding:0 24px}
-.medal{position:relative;width:min(62vw,250px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,240,255,.25) 60%,rgba(255,255,255,0) 72%);animation:float 4s ease-in-out infinite}
+.medal{position:relative;width:min(62vw,250px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(46,14,60,.72),rgba(46,14,60,.5) 62%,rgba(46,14,60,0) 72%);animation:float 4s ease-in-out infinite}
 .medal::before,.medal::after{content:"";position:absolute;inset:6%;border-radius:50%;border:1.5px solid rgba(255,255,255,.9);box-shadow:0 0 18px rgba(255,255,255,.6)}
 .medal::after{inset:0;border:1px dashed rgba(255,255,255,.75);animation:spin 30s linear infinite;box-shadow:none}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-8px)}}
-.medal .mono{font:400 clamp(62px,19vw,84px)/1 "Great Vibes",cursive;color:#5a2470;text-shadow:0 0 18px rgba(255,255,255,.9)}
-.medal .ei{position:absolute;bottom:20%;left:0;right:0;font-size:12px;letter-spacing:.32em;color:#5a2470}
-.gfront h1{margin:26px 0 0;font:400 clamp(40px,12vw,54px)/1.05 "Great Vibes",cursive;color:#fff;text-shadow:0 2px 14px rgba(90,30,110,.55)}
-.tap{margin-top:22px;display:inline-flex;align-items:center;gap:12px;padding:12px 20px;border-radius:999px;background:rgba(255,255,255,.82);color:#5a2470;font:600 12px "Cormorant Garamond",serif;letter-spacing:.16em;white-space:nowrap;box-shadow:0 10px 30px rgba(90,30,110,.35);animation:pulse 2s ease-in-out infinite}
-.tap i{position:relative;width:12px;height:12px;border-radius:50%;background:#9b4fb5}
-.tap i::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #9b4fb5;animation:ripple 1.6s ease-out infinite}
+.medal .mono{font:400 clamp(62px,19vw,84px)/1 "Great Vibes",cursive;color:#fff;text-shadow:0 2px 12px rgba(20,0,30,.7)}
+.medal .ei{position:absolute;bottom:20%;left:0;right:0;font-size:12px;font-weight:600;letter-spacing:.32em;color:#f3dcf7}
+.gfront h1{margin:26px 0 0;font:400 clamp(40px,12vw,54px)/1.05 "Great Vibes",cursive;color:#fff;text-shadow:0 2px 6px rgba(20,0,30,.85),0 0 22px rgba(30,5,45,.7)}
+.tap{margin-top:22px;display:inline-flex;align-items:center;gap:12px;padding:12px 20px;border-radius:999px;background:#4a1d5e;color:#fff;border:1px solid rgba(255,255,255,.5);font:600 12px "Cormorant Garamond",serif;letter-spacing:.16em;white-space:nowrap;box-shadow:0 10px 30px rgba(90,30,110,.35);animation:pulse 2s ease-in-out infinite}
+.tap i{position:relative;width:12px;height:12px;border-radius:50%;background:#f0c6e0}
+.tap i::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #f0c6e0;animation:ripple 1.6s ease-out infinite}
 @keyframes ripple{from{transform:scale(.4);opacity:1}to{transform:scale(2.2);opacity:0}}@keyframes pulse{50%{transform:scale(1.05)}}
 #gl.gone .gfront{opacity:0;transform:scale(1.15)}
 button:focus-visible,a:focus-visible,#gl:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
@@ -56,7 +56,7 @@ button:focus-visible,a:focus-visible,#gl:focus-visible{outline:2px solid var(--g
 @keyframes flick{50%{filter:blur(8px) brightness(1.15)}}
 .floor{position:absolute;left:50%;bottom:6%;width:120%;height:22%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(240,200,255,.5),rgba(200,140,230,.18) 55%,transparent);opacity:0;transition:opacity 2s 1.8s}
 .disc{position:absolute;left:50%;bottom:12%;width:70%;height:7%;animation:dspin 6s linear infinite;transform:translateX(-50%);border-radius:50%;border:2px solid rgba(245,220,255,.75);box-shadow:0 0 30px rgba(220,170,255,.6),inset 0 0 30px rgba(230,180,255,.5);opacity:0;transition:opacity 2s 2s}
-.cwrap{position:absolute;left:50%;bottom:13%;height:min(40svh,340px);aspect-ratio:652/760;transform:translateX(-50%);opacity:0;transition:opacity 2.4s 2s;perspective:700px}
+.cwrap{position:absolute;left:50%;bottom:12%;height:min(34svh,300px);aspect-ratio:652/760;transform:translateX(-50%);opacity:0;transition:opacity 2.4s 2s;perspective:700px}
 .couple{position:relative;display:block;width:100%;height:100%;filter:drop-shadow(0 0 16px rgba(255,150,150,.45));transform-origin:50% 92%;will-change:transform}
 .orbit{position:absolute;left:-40%;right:-40%;bottom:-2%;height:22%;transform-style:preserve-3d}
 .orbit i{position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(235,200,255,.9)}
@@ -70,9 +70,10 @@ button:focus-visible,a:focus-visible,#gl:focus-visible{outline:2px solid var(--g
 .open .beam,.open .floor,.open .disc{opacity:1}
 @keyframes dspin{50%{box-shadow:0 0 44px rgba(220,170,255,.85),inset 0 0 40px rgba(230,180,255,.7)}}
 .stx{position:absolute;left:0;right:0;top:max(8%,calc(env(safe-area-inset-top) + 24px));z-index:4;text-align:center;padding:0 18px}
-.stx .ec{font-size:clamp(46px,13vw,64px)!important;margin-top:6px}
-.cap2{margin:10px 0 0;font:500 clamp(18px,5.4vw,24px)/1.2 "Cormorant Garamond",serif;letter-spacing:.2em;white-space:nowrap;color:#fff;text-shadow:0 0 14px rgba(220,170,255,.6)}
-.cap2 span{font:italic 400 .8em "Cormorant Garamond",serif;letter-spacing:.05em;color:var(--gold);padding:0 6px}
+.stx .ec{font-size:clamp(38px,10.5vw,56px)!important;margin-top:6px;padding:0 10px}
+.cap2{margin:14px 0 0;text-align:center;color:#fff;text-shadow:0 0 16px rgba(220,170,255,.6)}
+.cap2 b{display:block;font:700 clamp(30px,9vw,42px)/1.1 "Cormorant Garamond",serif;letter-spacing:.14em}
+.cap2 span{display:block;font:italic 500 20px/1.4 "Cormorant Garamond",serif;color:var(--gold)}
 .scr{position:absolute;left:0;right:0;bottom:max(2.5%,env(safe-area-inset-bottom));z-index:4;text-align:center;font-size:12px;letter-spacing:.34em;color:#f3dcf7}
 .scr i{display:block;width:14px;height:14px;margin:8px auto 0;border-right:2px solid #f3dcf7;border-bottom:2px solid #f3dcf7;transform:rotate(45deg);animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(6px) rotate(45deg)}}
@@ -90,7 +91,7 @@ button:focus-visible,a:focus-visible,#gl:focus-visible{outline:2px solid var(--g
  <div class="curt l"></div><div class="curt r"></div><div class="val"></div>
  <div class="stx">
   <div class="gv write ec" id="n1">Engagement Ceremony</div>
-  <p class="cap2 fx">ABEERA <span>with</span> NAVEED</p>
+  <p class="cap2 fx"><b>ABEERA</b><span>with</span><b>NAVEED</b></p>
  </div>
  <div class="scr fx" id="scr">SCROLL DOWN<i></i></div>
 </section>
@@ -103,7 +104,7 @@ button:focus-visible,a:focus-visible,#gl:focus-visible{outline:2px solid var(--g
 .env svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .letter{position:absolute;left:8%;right:8%;bottom:26%;padding:22px 18px 20px;background:linear-gradient(#fffdfe,#f4ebf6);color:#3a2541;text-align:center;border-radius:3px;box-shadow:0 10px 30px rgba(0,0,0,.45);transform:translateY(62%);will-change:transform}
 .letter::before{content:"";position:absolute;inset:8px;border:1px solid #d9c2e6;pointer-events:none}
-.letter .gv{font-size:clamp(38px,10vw,46px);color:#6a2c82}
+.letter .gv{font-size:clamp(32px,8.4vw,42px);color:#6a2c82;line-height:1.1}
 .letter .hosts{display:block;margin:10px 0 4px;font:600 clamp(22px,6.4vw,27px)/1.15 "Cormorant Garamond",serif;color:#6a2c82;letter-spacing:.02em}
 .letter .hosts+span{display:block}
 .letter .ar{font-family:Amiri,serif;font-size:20px;color:#8a5aa0;margin:0 0 6px}
@@ -233,7 +234,8 @@ const gl=$('gl'),gc=$('gc'),g=gc.getContext('2d');let GW,GH,DPR,base,spark=[],fl
 const glSize=()=>{DPR=Math.min(devicePixelRatio||1,2);GW=gc.clientWidth;GH=gc.clientHeight;gc.width=GW*DPR;gc.height=GH*DPR;g.setTransform(DPR,0,0,DPR,0,0);
  base=document.createElement('canvas');base.width=GW*DPR;base.height=GH*DPR;const b=base.getContext('2d');b.scale(DPR,DPR);
  if(GI.complete&&GI.naturalWidth){const sc=Math.max(GW/GI.naturalWidth,GH/GI.naturalHeight),iw=GI.naturalWidth*sc,ih=GI.naturalHeight*sc;b.drawImage(GI,(GW-iw)/2,(GH-ih)/2,iw,ih)}else{b.fillStyle='#c79bd0';b.fillRect(0,0,GW,GH)}
- const n=GW*GH/40;const cols=['#ffffff','#f3dcf7','#b77fcb','#e9c6ef','#9f6ab3'];
+ const dk=b.createRadialGradient(GW*.5,GH*.5,GH*.1,GW*.5,GH*.5,GH*.75);dk.addColorStop(0,'rgba(58,20,74,.5)');dk.addColorStop(1,'rgba(40,12,52,.68)');b.fillStyle=dk;b.fillRect(0,0,GW,GH);
+ const n=GW*GH/90;const cols=['#ffffff','#f3dcf7','#b77fcb','#e9c6ef','#9f6ab3'];
  for(let i=0;i<n;i++){b.fillStyle=cols[Math.random()*cols.length|0];b.globalAlpha=.35+Math.random()*.65;const s=Math.random()<.9?1:1.8;b.fillRect(Math.random()*GW,Math.random()*GH,s,s)}
  b.globalAlpha=1;spark=[];for(let i=0;i<GW*GH/700;i++)spark.push({x:Math.random()*GW,y:Math.random()*GH,p:Math.random()*6,s:.6+Math.random()*1.6})};
 glSize();GI.onload=()=>{if(!gone)glSize()};addEventListener('resize',()=>{if(!gone)glSize()});
@@ -291,7 +293,7 @@ const sg=$('sg');
  const loop=ms=>{if(vis||R){gx.uniform2f(ur,sg.width,sg.height);gx.uniform1f(ut,ms/1000);gx.drawArrays(gx.TRIANGLE_STRIP,0,4)}if(!R)requestAnimationFrame(loop)};requestAnimationFrame(loop)})();
 const silk=$('silk'),letter=$('letter'),envs=silk.querySelectorAll('.env');
 const draw=()=>{const r=silk.getBoundingClientRect(),p=R?1:cl(-r.top,0,r.height-innerHeight),e=1-(1-cl(p,.05,.85))**3;
- const lh=letter.offsetHeight,H=innerHeight,start=lh*.62,end=-(H*.74-lh)/2-H*.26+lh*0+((H-lh)/2-(H*.26))*0;letter.style.transform=`translateY(${start+(Math.min(0,(H/2+lh/2)-(H*.74))-start)*e}px)`;const ev=cl(p,.35,.8);envs.forEach(x=>x.style.transform=`translateX(-50%) translateY(${ev*120}%)`)};
+ const lh=letter.offsetHeight,H=innerHeight,start=lh*.62,end=-(H*.74-lh)/2-H*.26+lh*0+((H-lh)/2-(H*.26))*0;letter.style.transform=`translateY(${start+(Math.min(0,(H/2+lh/2)-(H*.74))-start)*e}px)`;const ev=cl(p,.3,.72);envs.forEach(x=>{x.style.transform=`translateX(-50%) translateY(${ev*150}%)`;x.style.opacity=1-cl(p,.6,.78)})};
 addEventListener('scroll',()=>requestAnimationFrame(draw),{passive:true});addEventListener('resize',draw);draw();
 
 /* ---------- calendar ---------- */
